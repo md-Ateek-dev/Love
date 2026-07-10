@@ -191,37 +191,30 @@ export const Level10 = () => {
         </h4>
         
         <div className="relative w-full h-[200px] bg-slate-950 rounded-2xl overflow-hidden border border-white/10 group select-none">
-          {isPlayingVideo ? (
-            /* Mocking a looping romantic dynamic visualization */
-            <div className="w-full h-full bg-gradient-to-br from-purple-900 via-pink-900 to-black flex items-center justify-center relative">
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-24 h-24 rounded-full bg-pink-500/10 border border-pink-500/30 animate-ping" />
-                <div className="w-16 h-16 rounded-full bg-pink-500/20 border border-pink-500/40 absolute animate-pulse" />
-                <IoHeart className="w-12 h-12 text-pink-500 relative z-10" />
-              </div>
-              <span className="absolute bottom-4 left-4 text-[10px] text-white/70 font-mono flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-pulse" />
-                <span>Playing: Our Story.mp4</span>
-              </span>
-              <button 
-                onClick={() => setIsPlayingVideo(false)}
-                className="absolute top-4 right-4 p-2 bg-black/40 rounded-full text-white cursor-pointer hover:bg-black/60"
-              >
-                <IoPause className="w-4 h-4" />
-              </button>
-            </div>
-          ) : (
-            <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center text-white relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-pink-500/10 to-purple-500/10 pointer-events-none" />
-              <button 
-                onClick={() => setIsPlayingVideo(true)}
-                className="w-14 h-14 rounded-full bg-pink-500 hover:bg-pink-600 text-white flex items-center justify-center shadow-lg active:scale-95 transition-all cursor-pointer relative z-10"
-              >
-                <IoPlay className="w-6 h-6 translate-x-0.5 text-white" />
-              </button>
-              <span className="text-[10px] text-slate-400 mt-2 font-mono">Click to play memory reel</span>
-            </div>
-          )}
+        {isPlayingVideo ? (
+  <video
+    className="w-full h-full object-cover"
+    controls
+    autoPlay
+    onEnded={() => setIsPlayingVideo(false)}
+  >
+    <source src="/videos/love-story.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+) : (
+  <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center text-white">
+    <button
+      onClick={() => setIsPlayingVideo(true)}
+      className="w-14 h-14 rounded-full bg-pink-500 text-white flex items-center justify-center"
+    >
+      <IoPlay className="w-6 h-6" />
+    </button>
+
+    <span className="text-[10px] mt-2">
+      Click to play memory reel
+    </span>
+  </div>
+)}
         </div>
       </div>
 

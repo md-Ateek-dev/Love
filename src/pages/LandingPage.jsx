@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useGame } from '../context/GameContext';
 import { IoPlay, IoMusicalNotes, IoMusicalNotesOutline } from 'react-icons/io5';
 import { HiOutlineSun, HiOutlineMoon } from 'react-icons/hi2';
-import logoImg from '../assets/landing_logo.png';
+import logoImg from '../assets/heart.png';
 import GlassCard from '../components/GlassCard';
 
 export const LandingPage = () => {

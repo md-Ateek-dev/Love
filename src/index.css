@@ -2,9 +2,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-pink-50: #fff1f2;
+  --color-brand-pink-600: #fff1f2;
   --color-brand-pink-100: #ffe4e6;
-  --color-brand-pink-200: #fecdd3;
+  --color-brand-pink-800: #fecdd3;
   --color-brand-pink-300: #fda4af;
   --color-brand-pink-400: #fb7185;
   --color-brand-pink-500: #f43f5e;
@@ -106,7 +106,7 @@ body {
 
 /* Glow styles */
 .glow-pink {
-  box-shadow: 0 0 20px rgba(244, 63, 94, 0.5);
+  box-shadow: 0 0 20px rgba(243, 24, 35, 0.5);
 }
 .glow-purple {
   box-shadow: 0 0 20px rgba(138, 79, 255, 0.5);
