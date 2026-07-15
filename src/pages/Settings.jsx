@@ -48,7 +48,7 @@ export const Settings = () => {
       </h3>
 
       {/* Theme and Notifications Section */}
-      <GlassCard hover={false} className="p-5 flex flex-col gap-4">
+      <GlassCard delay={0.05} hover={false} className="p-5 flex flex-col gap-4">
         {/* Dark Mode toggle */}
         <div className="flex items-center justify-between">
           <div className="flex flex-col text-left">
@@ -102,7 +102,7 @@ export const Settings = () => {
       </GlassCard>
 
       {/* Audio Deck Section */}
-      <GlassCard hover={false} className="p-5 flex flex-col gap-4">
+      <GlassCard delay={0.1} hover={false} className="p-5 flex flex-col gap-4">
         {/* Toggle play state */}
         <div className="flex items-center justify-between">
           <div className="flex flex-col text-left">
@@ -169,7 +169,7 @@ export const Settings = () => {
       </GlassCard>
 
       {/* Info & Legal Section */}
-      <GlassCard hover={false} className="p-5 flex flex-col gap-4 text-xs font-medium text-slate-500 dark:text-pink-100/70">
+      <GlassCard delay={0.15} hover={false} className="p-5 flex flex-col gap-4 text-xs font-medium text-slate-500 dark:text-pink-100/70">
         <div className="flex items-start gap-2.5">
           <IoInformationCircleOutline className="w-5 h-5 text-pink-500 shrink-0" />
           <div className="flex flex-col gap-0.5">
@@ -192,7 +192,7 @@ export const Settings = () => {
       </GlassCard>
 
       {/* Reset Progress Section */}
-      <GlassCard hover={false} className="p-4 border-rose-500/10 bg-rose-500/5">
+      <GlassCard delay={0.2} hover={false} className="p-4 border-rose-500/10 bg-rose-500/5">
         {showResetConfirm ? (
           <div className="flex flex-col gap-3 items-center text-center py-2 animate-fade-in">
             <span className="text-3xl">⚠️</span>

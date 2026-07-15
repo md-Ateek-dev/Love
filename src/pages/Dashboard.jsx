@@ -47,7 +47,7 @@ export const Dashboard = () => {
   return (
     <div className="flex flex-col gap-6 select-none pb-6">
       {/* Top Banner Status */}
-      <GlassCard hover={false} className="relative overflow-hidden p-6 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border-pink-500/20">
+      <GlassCard delay={0.05} hover={false} className="relative overflow-hidden p-6 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border-pink-500/20">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col gap-1 text-left">
             <span className="text-[10px] uppercase font-bold tracking-widest text-pink-500 dark:text-pink-400 font-mono">Current Title</span>
@@ -88,6 +88,7 @@ export const Dashboard = () => {
       <div className="grid grid-cols-2 gap-4">
         {/* Streak card */}
         <GlassCard 
+          delay={0.1}
           onClick={() => navigate('/daily')}
           className="p-4 flex flex-col items-center justify-between text-center min-h-[110px]"
         >
@@ -103,6 +104,7 @@ export const Dashboard = () => {
 
         {/* Badge unlock card */}
         <GlassCard 
+          delay={0.15}
           onClick={() => navigate('/achievements')}
           className="p-4 flex flex-col items-center justify-between text-center min-h-[110px]"
         >
@@ -119,6 +121,7 @@ export const Dashboard = () => {
 
       {/* Daily Challenge Notification banner */}
       <GlassCard 
+        delay={0.2}
         onClick={() => navigate('/daily')}
         className={`p-4 flex items-center justify-between gap-4 cursor-pointer relative overflow-hidden ${
           dailyChallengeCompleted 
@@ -157,6 +160,7 @@ export const Dashboard = () => {
             return (
               <GlassCard
                 key={lvl.id}
+                delay={0.25 + lvl.id * 0.05}
                 onClick={isUnlocked ? () => handleLevelClick(lvl.id) : undefined}
                 hover={isUnlocked}
                 className={`p-4 flex items-center justify-between border transition-all duration-300 ${

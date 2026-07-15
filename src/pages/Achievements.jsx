@@ -11,7 +11,7 @@ export const Achievements = () => {
   return (
     <div className="flex flex-col gap-5 text-left select-none pb-6">
       {/* Achievements Header Summary */}
-      <GlassCard hover={false} className="p-5 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-purple-500/20 flex justify-between items-center">
+      <GlassCard delay={0.05} hover={false} className="p-5 bg-gradient-to-r from-purple-500/10 to-pink-500/10 border-purple-500/20 flex justify-between items-center">
         <div className="flex flex-col">
           <span className="text-[10px] font-bold text-purple-500 dark:text-purple-300 uppercase tracking-widest font-mono">Milestones</span>
           <h2 className="font-outfit font-black text-2xl text-slate-800 dark:text-pink-100">Badge Trophy Room</h2>
@@ -25,12 +25,13 @@ export const Achievements = () => {
 
       {/* Badges Grid list */}
       <div className="flex flex-col gap-3">
-        {achievementList.map((ach) => {
+        {achievementList.map((ach, index) => {
           const isUnlocked = achievements.includes(ach.id);
           
           return (
             <GlassCard
               key={ach.id}
+              delay={0.1 + index * 0.04}
               hover={isUnlocked}
               className={`p-4 flex items-center justify-between border transition-all duration-300 ${
                 isUnlocked 

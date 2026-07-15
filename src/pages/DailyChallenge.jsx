@@ -94,7 +94,7 @@ export const DailyChallenge = () => {
   return (
     <div className="flex flex-col gap-5 text-center mt-2 pb-6">
       {/* Header Banner */}
-      <GlassCard hover={false} className="p-5 bg-gradient-to-r from-amber-500/10 via-pink-500/10 to-purple-500/10 border-amber-500/20">
+      <GlassCard delay={0.05} hover={false} className="p-5 bg-gradient-to-r from-amber-500/10 via-pink-500/10 to-purple-500/10 border-amber-500/20">
         <div className="flex flex-col items-center gap-1">
           <FaFire className="w-12 h-12 text-amber-500 animate-bounce" />
           <h2 className="font-outfit font-black text-2xl text-slate-800 dark:text-pink-100 mt-2">
@@ -108,7 +108,7 @@ export const DailyChallenge = () => {
 
       {/* Challenge Card */}
       {dailyChallengeCompleted ? (
-        <GlassCard hover={false} className="py-8 px-6 border-emerald-500/20 bg-emerald-500/5">
+        <GlassCard delay={0.15} hover={false} className="py-8 px-6 border-emerald-500/20 bg-emerald-500/5">
           <div className="flex flex-col items-center gap-4 py-4">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-500 text-3xl">
               <IoCheckmarkCircleOutline className="w-10 h-10" />
@@ -129,7 +129,7 @@ export const DailyChallenge = () => {
           </div>
         </GlassCard>
       ) : (
-        <GlassCard hover={false} className={`p-6 text-left transition-all duration-300 ${
+        <GlassCard delay={0.15} hover={false} className={`p-6 text-left transition-all duration-300 ${
           isError ? 'animate-shake border-rose-500/50 bg-rose-500/5' : 'border-white/10'
         }`}>
           <div className="flex justify-between items-center text-xs font-bold font-mono text-slate-400 dark:text-slate-400 mb-5">

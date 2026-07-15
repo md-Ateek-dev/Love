@@ -35,7 +35,7 @@ export const Stats = () => {
   return (
     <div className="flex flex-col gap-6 text-left select-none pb-6">
       {/* Header Rank Badge card */}
-      <GlassCard hover={false} className="p-5 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border-pink-500/20 text-center">
+      <GlassCard delay={0.05} hover={false} className="p-5 bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-blue-500/10 border-pink-500/20 text-center">
         <span className="text-5xl animate-bounce inline-block">{rank.icon}</span>
         <h2 className="font-outfit font-black text-2xl text-slate-800 dark:text-pink-100 mt-2">
           Rank: {rank.name}
@@ -50,7 +50,7 @@ export const Stats = () => {
         {statItems.map((item, idx) => {
           const Icon = item.icon;
           return (
-            <GlassCard key={idx} hover={false} className="p-4 flex flex-col justify-between min-h-[110px]">
+            <GlassCard key={idx} delay={0.1 + idx * 0.04} hover={false} className="p-4 flex flex-col justify-between min-h-[110px]">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 font-mono">
                   {item.label}
@@ -68,7 +68,7 @@ export const Stats = () => {
       </div>
 
       {/* SVG progress chart */}
-      <GlassCard hover={false} className="p-5">
+      <GlassCard delay={0.26} hover={false} className="p-5">
         <span className="text-[10px] font-bold text-pink-500 uppercase tracking-widest font-mono">Analytics</span>
         <h3 className="font-outfit font-extrabold text-base text-slate-800 dark:text-pink-100 mt-1 mb-4">
           Chapter Progression

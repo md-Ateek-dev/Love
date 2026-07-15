@@ -42,6 +42,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 :root {
   font-family: var(--font-sans);
   color-scheme: light dark;
@@ -55,44 +59,102 @@ body {
   font-family: var(--font-sans);
 }
 
-/* Glassmorphism Styles */
+/* Premium gradient background overlay for extra depth */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  background: radial-gradient(circle at 15% 25%, rgba(244, 63, 94, 0.05) 0%, transparent 40%),
+              radial-gradient(circle at 85% 75%, rgba(138, 79, 255, 0.05) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.dark body::before {
+  background: radial-gradient(circle at 15% 25%, rgba(244, 63, 94, 0.07) 0%, transparent 50%),
+              radial-gradient(circle at 85% 75%, rgba(138, 79, 255, 0.09) 0%, transparent 50%);
+}
+
+/* Glassmorphism Styles - Enhanced contrast and edge-lighting */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 8px 32px 0 rgba(244, 63, 94, 0.05);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px -10px rgba(244, 63, 94, 0.12), 
+              0 1px 1px 0 rgba(255, 255, 255, 0.5) inset;
 }
 
 .dark .glass-panel {
-  background: rgba(15, 12, 28, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+  background: rgba(13, 10, 25, 0.65);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 40px -10px rgba(0, 0, 0, 0.6), 
+              0 1px 0 0 rgba(255, 255, 255, 0.05) inset;
 }
 
 .glass-button {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #0f172a;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .glass-button:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.8);
   transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.1);
 }
 
 .dark .glass-button {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #ffe4e6;
 }
 
 .dark .glass-button:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Global Form & Input Enhancements for Theme Contrast */
+html:not(.dark) input[type="text"],
+html:not(.dark) input[type="password"],
+html:not(.dark) select {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important; /* slate-300 */
+  color: #0f172a !important; /* slate-900 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) inset;
+}
+
+html:not(.dark) input::placeholder {
+  color: #64748b !important; /* slate-500 placeholder (accessible) */
+  opacity: 0.8;
+}
+
+/* Fix text-slate-400 and text-slate-500 contrast in light mode */
+html:not(.dark) .text-slate-400 {
+  color: #576275 !important; /* Shifted to a readable slate-500 equivalent */
+}
+
+html:not(.dark) .text-slate-500 {
+  color: #3b4455 !important; /* Shifted to a readable slate-600 equivalent */
+}
+
+/* Adjustments for custom text colors */
+html:not(.dark) .text-pink-100\/70 {
+  color: #8c1d40 !important; /* Shifted to dark rose under light mode */
+}
+html:not(.dark) .text-pink-100\/80 {
+  color: #8c1d40 !important;
 }
 
 /* Hide scrollbars for beautiful clean look while keeping scroll functionality */
@@ -126,4 +188,12 @@ body {
 
 .heart-beat {
   animation: heartPulse 1.2s infinite ease-in-out;
+}
+
+/* Floating hearts canvas blend mode handling */
+.floating-hearts-canvas {
+  mix-blend-mode: normal;
+}
+.dark .floating-hearts-canvas {
+  mix-blend-mode: screen;
 }
